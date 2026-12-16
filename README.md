@@ -57,3 +57,15 @@ experiment are summarised in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
 Source: World Food Programme Nepal food prices (`Dataset/wfp_food_prices_npl.csv`),
 monthly observations 2001-2026, cleaned into a contiguous per-series panel by `prep`.
+
+## Run it online (Streamlit Community Cloud)
+
+The `streamlit-cloud` branch has a small app that shows recorded prices and the trained model's
+three-month forecasts for any market and commodity. It reads the saved forecasts in
+`tft_results/d3_seed42`, so it needs no GPU and no PyTorch.
+
+- Repository: `The-Kind-Sage/NFPPUMLDL_BETA`, branch `streamlit-cloud`
+- Main file: `streamlit_cloud/streamlit_app.py`
+- Python 3.12
+
+Locally: `pip install -r streamlit_cloud/requirements.txt` then `streamlit run streamlit_cloud/streamlit_app.py`.
