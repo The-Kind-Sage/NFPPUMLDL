@@ -66,8 +66,11 @@ if not fc.empty:
 m4.metric("Unit", f"NPR per {unit}")
 
 # Chart: history line, forecast band and median
+# Pin the time axis to the data shown (history start to last forecast month), so it never stretches into empty years.
+dates = pd.concat([hist["date"], fc["date"]])
+x_scale = alt.Scale(domain=[dates.min().isoformat(), dates.max().isoformat()], nice=False) if not dates.empty else alt.Scale()
 hist_c = alt.Chart(hist).mark_line(color=HIST, strokeWidth=1.8).encode(
-    x=alt.X("date:T", title=None, axis=alt.Axis(format="%Y", tickCount="year")),
+    x=alt.X("date:T", title=None, scale=x_scale, axis=alt.Axis(format="%Y", tickCount="year")),
     y=alt.Y("price:Q", title=f"NPR per {unit}", scale=alt.Scale(zero=False)),
     tooltip=[alt.Tooltip("date:T", format="%b %Y"), alt.Tooltip("price:Q", format=",.0f", title="Price")],
 )
