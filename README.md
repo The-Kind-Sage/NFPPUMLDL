@@ -59,3 +59,7 @@ experiment are summarised in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
 Source: World Food Programme Nepal food prices (`Dataset/wfp_food_prices_npl.csv`),
 monthly observations 2001-2026, cleaned into a contiguous per-series panel by `prep`.
+
+## License
+
+This project's code is released under the [MIT License](LICENSE). Datasets keep their own licences.
