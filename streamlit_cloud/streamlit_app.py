@@ -1,5 +1,5 @@
 """Nepal food price forecasts: pick a market and a commodity to see recorded WFP prices
-and the Temporal Fusion Transformer's three-month forecast with its 80% interval.
+and the Temporal Fusion Transformer's three-month forecast with its likely price range.
 
 Runs on Streamlit Community Cloud with no GPU: the forecasts were made by the trained model
 (tft_results/d3_seed42) and are read from CSV, so the app only needs pandas and Altair.
@@ -31,7 +31,8 @@ prices, forecast = load()
 st.title("Nepal food price forecasts")
 st.caption(
     "Temporal Fusion Transformer trained on World Food Programme market prices for Nepal. "
-    "Three months ahead, with an 80% prediction interval, for every market and commodity."
+    "Three months ahead, with a likely price range, for every market and commodity. "
+    "In testing, that range held the real price 66% of the time."
 )
 
 markets = sorted(forecast["market"].unique())
@@ -62,7 +63,7 @@ if not fc.empty:
     change = (end["pred_median"] / hist.iloc[-1]["price"] - 1) * 100 if not hist.empty else None
     m2.metric(f"Forecast {end['date']:%b %Y}", f"{end['pred_median']:,.0f} NPR",
               f"{change:+.1f}% vs last" if change is not None else None, delta_color="inverse")
-    m3.metric("80% interval", f"{end['pred_q10']:,.0f} – {end['pred_q90']:,.0f}")
+    m3.metric("Likely range", f"{end['pred_q10']:,.0f} – {end['pred_q90']:,.0f}")
 m4.metric("Unit", f"NPR per {unit}")
 
 # Chart: history line, forecast band and median
@@ -91,7 +92,7 @@ if not fc.empty:
     ]
 st.subheader(f"{commodity}, {market}")
 st.altair_chart(alt.layer(*layers).properties(height=420).interactive(bind_y=False), use_container_width=True)
-st.caption("Blue: recorded retail price (WFP). Red: forecast median, shaded band: 80% prediction interval.")
+st.caption("Blue: recorded retail price (WFP). Red: forecast median, shaded band: likely price range.")
 
 if not fc.empty:
     table = fc[["date", "pred_q10", "pred_median", "pred_q90"]].rename(columns={
@@ -110,11 +111,11 @@ with st.expander("How good is it? Model diagnostics"):
     )
     d1, d2 = st.columns(2)
     d1.image(str(RUN / "per_commodity_mae.png"), caption="Error per commodity")
-    d2.image(str(RUN / "interval_calibration.png"), caption="Interval calibration")
+    d2.image(str(RUN / "interval_calibration.png"), caption="How often the range held the real price")
 
 st.caption(
     "Data: WFP Nepal food prices via the Humanitarian Data Exchange (CC BY-IGO). "
     "Built by [Rohit Chand](https://www.linkedin.com/in/royal-rohit-chand/) · "
-    "[Code on GitHub](https://github.com/The-Kind-Sage/NFPPUMLDL_BETA). "
+    "[Code on GitHub](https://github.com/The-Kind-Sage/NFPPUMLDL). "
     "Research demo, not financial or policy advice."
 )
