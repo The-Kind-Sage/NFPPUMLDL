@@ -5,7 +5,9 @@ Nepal Food Price Prediction Using Machine Learning Models and Deep Learning
 
 Forecasts monthly food prices for Nepal with a Temporal Fusion Transformer trained on
 WFP market-price data (2001-2026). The model predicts the next 3 months ahead for every
-market, commodity and unit, together with 80% prediction intervals.
+market, commodity and unit, together with a prediction range designed to hold the
+real price 80% of the time. In testing it did so 66% of the time, so treat the ranges as too narrow
+(see [docs/RESULTS.md](docs/RESULTS.md)).
 
 ## Setup
 
