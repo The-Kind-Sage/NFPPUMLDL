@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: 'NFPPUMLDL: Nepal food price forecasting with a Temporal Fusion Transformer'
+abstract: Three-month-ahead food price forecasts for markets in Nepal, trained on World Food Programme price data and compared with simple baselines.
+authors:
+- family-names: Chand
+  given-names: Rohit
+  orcid: https://orcid.org/0009-0004-2778-2660
+  affiliation: IIMS College (Taylor's University), Kathmandu, Nepal
+license: MIT
+repository-code: https://github.com/The-Kind-Sage/NFPPUMLDL
+url: https://rohitchand.me/work/nepal-food-prices/
+keywords:
+- food prices
+- time series forecasting
+- Temporal Fusion Transformer
+- World Food Programme
+- Nepal

@@ -1,4 +1,5 @@
-# NFPPUMLDL
+# NFPPUMLDL: Nepal food price forecasting with a Temporal Fusion Transformer
+
 Nepal Food Price Prediction Using Machine Learning Models and Deep Learning
 
 > **Live app:** https://nfppumldl.streamlit.app/ · **Project write-up:** https://rohitchand.me/work/nepal-food-prices/ · **Portfolio:** https://rohitchand.me — by [Rohit Chand](https://rohitchand.me)
